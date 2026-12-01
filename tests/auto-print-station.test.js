@@ -141,6 +141,18 @@ function makeListener(station) {
     assert.strictEqual(multi.isStoreAutoPrintEnabled('store-1'), true);
   });
 
+  await test('mesmo nome do PC apos reinstalacao do Hub continua imprimindo', async () => {
+    const listener = makeListener({
+      browserId: 'browser:caixa',
+      hubStationId: 'hub:id-antigo-reinstalado',
+      label: os.hostname(),
+    });
+    assert.strictEqual(listener.isAutoPrintStation(), true);
+    const multi = new MultiPairedPrintListener(null);
+    multi.listeners.set('store-1', listener);
+    assert.strictEqual(multi.isStoreAutoPrintEnabled('store-1'), true);
+  });
+
   await test('le o computador escolhido de print_settings', async () => {
     const listener = makeListener(null);
     const query = {

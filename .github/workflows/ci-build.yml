@@ -75,6 +75,16 @@ jobs:
           set -o pipefail
           npx electron-builder --win --publish=never 2>&1 | tee build-win.log
 
+      - name: Upload win installer
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hub-impressao-windows-setup
+          path: |
+            dist/Hub-Impressao-Setup-*.exe
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload win build log
         if: always()
         uses: actions/upload-artifact@v4

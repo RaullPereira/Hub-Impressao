@@ -147,9 +147,13 @@ class MultiPairedPrintListener {
     if (!listener) return false;
 
     const status = listener.getStatus();
+    // Aceita chegada OU "somente ao aceitar". Hub antigo só olhava autoPrintEnabled
+    // e rejeitava com "Impressão desativada" lojas no modo aceite (ex.: Casa da Pizza).
+    const autoPrintAllowed =
+      status.autoPrintEnabled === true || status.autoPrintOnAcceptEnabled === true;
     // Computador escolhido no painel e outro: impressao automatica que chega
     // pelo WebSocket/HTTP local tambem e recusada aqui (navegador antigo em cache).
-    return status.autoPrintEnabled === true && status.isAutoPrintStation !== false;
+    return autoPrintAllowed && status.isAutoPrintStation !== false;
   }
 
   shouldDeferOrderUntilAccept(adminClientId, orderData) {

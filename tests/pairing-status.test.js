@@ -59,6 +59,9 @@ try {
   assert.strictEqual(multi.getStatus().kdsReadyPrintEnabled, true);
 
   listener.printSettings.autoPrintEnabled = false;
+  // Modo "somente ao aceitar" continua liberando o fio local do navegador.
+  assert.strictEqual(multi.isStoreAutoPrintEnabled('store-1'), true);
+  listener.printSettings.autoPrintOnAcceptEnabled = false;
   assert.strictEqual(multi.isStoreAutoPrintEnabled('store-1'), false);
   assert.strictEqual(multi.isStoreManualPrintEnabled('store-1'), true);
 

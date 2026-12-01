@@ -729,7 +729,13 @@ class PairedPrintListener {
     // dele, entao continua imprimindo. Quem fica de fora sao os navegadores
     // nao escolhidos. Recusar aqui deixou a Casa da Pizza sem comanda (09/11).
     if (!station || !station.hubStationId) return true;
-    return station.hubStationId === Settings.getStationId();
+    if (station.hubStationId === Settings.getStationId()) return true;
+    // Reinstalacao/atualizacao do Hub gera outro hubStationId. O nome do PC
+    // (label) continua o mesmo — Casa da Pizza 01/12: label DESKTOP-FLDLQ88
+    // batia, o id nao, e a comanda era ignorada com "fica com DESKTOP-FLDLQ88".
+    const ownLabel = String(os.hostname() || '').trim().toLowerCase();
+    const chosenLabel = String(station.label || '').trim().toLowerCase();
+    return Boolean(ownLabel && chosenLabel && ownLabel === chosenLabel);
   }
 
   getStatus() {

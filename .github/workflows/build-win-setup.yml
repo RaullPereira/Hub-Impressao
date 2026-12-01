@@ -1,0 +1,43 @@
+name: Build Windows Setup
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [release/hub-1-9-26]
+
+jobs:
+  build-win:
+    name: Build Windows x64 Setup
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build win x64
+        shell: bash
+        run: |
+          set -o pipefail
+          npx electron-builder --win --x64 --publish=never 2>&1 | tee build-win.log
+
+      - name: Upload win installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: hub-impressao-windows-setup
+          path: dist/Hub-Impressao-Setup-*.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload win build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-win-log
+          path: build-win.log

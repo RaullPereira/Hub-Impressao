@@ -73,7 +73,8 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          npx electron-builder --win --publish=never 2>&1 | tee build-win.log
+          # Casa da Pizza / lojas atuais: x64. ia32 (Win7) fica no fluxo build:win7.
+          npx electron-builder --win --x64 --publish=never 2>&1 | tee build-win.log
 
       - name: Upload win installer
         if: success()
